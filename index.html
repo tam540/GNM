@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Đăng ký: Chuyên đề sản phẩm giảm nhức mỏi từ thảo mộc - Kiku Bara Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1f514b;
+    --accent: #e3a94c;
+    --bg: #faedd0;
+    --white: #ffffff;
+    --text-gray: #555555;
+    --alert-red: #b71c1c;
+    --alert-bg: #fff3cd;
+    --alert-border: #ff9800;
+  }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 15px;
+    box-sizing: border-box;
+  }
+  .container {
+    background: var(--white);
+    padding: 32px 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(31, 81, 75, 0.15);
+    max-width: 520px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .header { text-align: center; margin-bottom: 20px; }
+  .brand-tag {
+    display: inline-block;
+    background: rgba(31, 81, 75, 0.1);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .title { font-size: 19px; font-weight: 800; margin: 6px 0; line-height: 1.4; text-transform: uppercase; }
+
+  /* Thẻ thông tin khóa học cố định */
+  .course-card {
+    background: #f4f8f7;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .course-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .course-schedule {
+    font-size: 13px;
+    color: #333;
+    background: var(--white);
+    padding: 8px 10px;
+    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px dashed #b0c4c1;
+  }
+  .price-label { font-size: 13px; font-weight: 600; color: var(--text-gray); }
+  .price-value { font-size: 20px; font-weight: 800; color: var(--accent); }
+  .old-price {
+    font-size: 14px;
+    color: #888;
+    text-decoration: line-through;
+    margin-right: 8px;
+    font-weight: 600;
+    display: none;
+  }
+  .discount-badge {
+    display: none;
+    background: #2e7d32;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+
+  /* KHỐI THÔNG BÁO EMAIL NỔI BẬT CHỮ TO */
+  .email-notice-banner {
+    background-color: var(--alert-bg);
+    border: 2.5px solid var(--alert-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15);
+  }
+  .email-notice-title {
+    color: var(--alert-red);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-transform: uppercase;
+    margin: 0 0 6px 0;
+  }
+  .email-notice-sub {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+  input[type="text"], input[type="tel"], input[type="email"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #dcdcdc;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: 0.25s;
+  }
+  input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(31, 81, 75, 0.1); }
+
+  .error-msg {
+    color: #d32f2f;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 6px;
+    display: none;
+    background: #ffebee;
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+
+  button.primary-btn {
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+  }
+  button.primary-btn:hover { opacity: 0.94; }
+  button.primary-btn:disabled { background-color: #a0b2b0; cursor: not-allowed; }
+
+  /* Màn hình QR */
+  #qrSection { display: none; text-align: center; }
+  .qr-box {
+    border: 2px dashed var(--accent);
+    padding: 18px;
+    border-radius: 12px;
+    margin: 16px 0;
+    background: #fafafa;
+  }
+  .qr-box img {
+    max-width: 82%;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .amount { font-size: 26px; font-weight: 800; color: var(--accent); margin: 14px 0 6px; }
+  .transfer-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; }
+  .transfer-content {
+    background: var(--bg);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 19px;
+    border: 1.5px solid var(--accent);
+    display: inline-block;
+    user-select: all;
+    letter-spacing: 1px;
+  }
+  .copy-btn {
+    background: #e8f0ef;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .registered-email-highlight {
+    display: inline-block;
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px dashed var(--alert-red);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 6px;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- BƯỚC 1: FORM ĐĂNG KÝ -->
+  <div id="formSection">
+    <div class="header">
+      <span class="brand-tag">Kiku Bara Center</span>
+      <h1 class="title">ĐĂNG KÝ THAM GIA CHUYÊN ĐỀ</h1>
+    </div>
+
+    <div class="course-card">
+      <div class="course-name">🌿 Chuyên đề định hướng nghiên cứu sản phẩm giảm nhức mỏi từ thảo mộc</div>
+      <div class="course-schedule">
+        📅 <strong>Thời gian:</strong> Ngày 14, 15, 16 tháng 12 năm 2026<br>
+        ⏰ <strong>Khung giờ:</strong> 19h30 – 21h30 (Trực tuyến qua Google Meet)
+      </div>
+      <div class="price-row">
+        <span class="price-label">Học phí khóa học:</span>
+        <div>
+          <span id="oldPriceDisplay" class="old-price">790.000 đ</span>
+          <span id="livePriceDisplay" class="price-value">790.000 đ</span>
+        </div>
+      </div>
+      <div id="discountBadge" class="discount-badge">✓ Đã áp dụng mã V30 (-30% ưu đãi học viên cũ)</div>
+    </div>
+
+    <!-- THÔNG BÁO NỔI BẬT TẠI BƯỚC ĐIỀN ĐĂNG KÝ -->
+    <div class="email-notice-banner">
+      <p class="email-notice-title">📧 LƯU Ý QUAN TRỌNG: THÔNG TIN XÁC NHẬN SẼ ĐƯỢC GỬI QUA EMAIL!</p>
+      <p class="email-notice-sub">Vui lòng điền chính xác địa chỉ Email đang sử dụng để nhận Link phòng học Google Meet, Nhóm lớp & Tài liệu.</p>
+    </div>
+
+    <form id="regForm" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label>Họ và tên học viên *</label>
+        <input type="text" id="name" required placeholder="Ví dụ: Nguyễn Văn A">
+      </div>
+
+      <div class="form-group">
+        <label>Số điện thoại (Có Zalo) *</label>
+        <input type="tel" id="phone" required placeholder="Ví dụ: 0912345678">
+        <div id="phoneError" class="error-msg">Số điện thoại chưa đúng (cần từ 9 - 11 chữ số).</div>
+      </div>
+
+      <div class="form-group">
+        <label>Địa chỉ Email nhận xác nhận & quyền vào lớp *</label>
+        <input type="email" id="email" required placeholder="Ví dụ: tenban@gmail.com">
+        <div id="emailError" class="error-msg"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Mã giảm giá dành cho học viên cũ (Nếu có)</label>
+        <input type="text" id="promo" placeholder="Nhập mã ưu đãi (nếu có)" oninput="handlePromoLiveCheck()">
+        <div id="promoError" class="error-msg">Mã giảm giá không chính xác! Vui lòng kiểm tra lại hoặc để trống nếu không có mã.</div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="primary-btn">ĐĂNG KÝ & LẤY MÃ QR HỌC PHÍ</button>
+    </form>
+  </div>
+
+  <!-- BƯỚC 2: HIỂN THỊ MÃ QR HỌC PHÍ -->
+  <div id="qrSection">
+    <div class="header">
+      <span class="brand-tag">Bước cuối hoàn tất</span>
+      <h2 class="title" style="color: var(--primary);">QUÉT MÃ QR THANH TOÁN HỌC PHÍ</h2>
+    </div>
+
+    <!-- THÔNG BÁO NỔI BẬT TẠI BƯỚC HIỂN THỊ MÃ QR -->
+    <div class="email-notice-banner">
+      <p class="email-notice-title">📧 THÔNG TIN XÁC NHẬN SẼ ĐƯỢC GỬI QUA EMAIL!</p>
+      <p class="email-notice-sub">Sau khi chuyển khoản, trong vòng 8h làm việc, Email xác nhận kèm Link lớp học sẽ được gửi tới:</p>
+      <div id="confirmEmailText" class="registered-email-highlight">...</div>
+      <p style="font-size: 11.5px; color: #b71c1c; margin: 8px 0 0; font-weight: 600;">(Hãy kiểm tra cả hộp thư Chính và mục Quảng cáo / Spam)</p>
+    </div>
+
+    <div class="qr-box">
+      <img id="qrImage" src="" alt="Mã VietQR">
+      <div style="font-size: 12px; margin-top: 10px; color: #b97700; font-weight: 700;">
+        (Lưu ảnh mã QR hoặc chụp màn hình để quét trong App Ngân hàng)
+      </div>
+      <div class="amount" id="qrAmount">0 VNĐ</div>
+      <p style="font-size: 13px; color: var(--text-gray); margin: 4px 0;">Nội dung chuyển khoản bắt buộc:</p>
+      <div class="transfer-wrap">
+        <div class="transfer-content" id="qrContent">...</div>
+        <button type="button" class="copy-btn" onclick="copyTransferContent()" id="copyBtn">📋 Sao chép nội dung CK</button>
+      </div>
+    </div>
+
+    <p style="font-size: 12.5px; line-height: 1.55; color: var(--text-gray);">
+      Vui lòng giữ nguyên <b>Nội dung chuyển khoản</b> để hệ thống ghi nhận nhanh nhất.<br>
+      Cần hỗ trợ gấp vui lòng liên hệ Zalo BTC: <b>0965 559 922</b>.
+    </p>
+  </div>
+</div>
+
+<script>
+  // ⚠️ THAY ĐƯỜNG LINK WEB APP (TRIỂN KHAI MỚI TỪ FILE GOOGLE SHEET K18) VÀO ĐÂY:
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw2vDQKZVnVObyh1cvnAMFW4sOxxBnuDX_QzjCS8xdVSTjC0_94i2FD9XvXs9FahLQs/exec";
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const CURRENT_PARTNER = urlParams.get('ref') || "";
+
+  // Cập nhật hiển thị giá trực tiếp khi gõ mã V30
+  function handlePromoLiveCheck() {
+    const code = document.getElementById('promo').value.trim().toUpperCase();
+    const livePrice = document.getElementById('livePriceDisplay');
+    const oldPrice = document.getElementById('oldPriceDisplay');
+    const badge = document.getElementById('discountBadge');
+    const promoError = document.getElementById('promoError');
+
+    promoError.style.display = 'none';
+
+    if (code === "V30") {
+      oldPrice.style.display = 'inline';
+      livePrice.innerText = "553.000 đ";
+      badge.style.display = 'inline-block';
+    } else {
+      oldPrice.style.display = 'none';
+      livePrice.innerText = "790.000 đ";
+      badge.style.display = 'none';
+    }
+  }
+
+  function validateEmailClient(email) {
+    const clean = email.trim().toLowerCase();
+    const basicRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!basicRegex.test(clean)) return "Địa chỉ Email chưa đúng định dạng!";
+    const domain = clean.split('@')[1];
+    const typos = ["gmial.com", "gmai.com", "gmail.co", "gmail.con", "gmal.com", "yaho.com", "icloud.co"];
+    if (typos.includes(domain)) {
+      return `Phát hiện gõ nhầm "@${domain}". Bạn vui lòng sửa lại thành "@gmail.com" để nhận được Email nhé!`;
+    }
+    return "";
+  }
+
+  function copyTransferContent() {
+    const content = document.getElementById('qrContent').innerText;
+    navigator.clipboard.writeText(content).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.innerText = "✓ Đã sao chép!";
+      setTimeout(() => { btn.innerText = "📋 Sao chép nội dung CK"; }, 2500);
+    });
+  }
+
+  function submitForm(event) {
+    event.preventDefault();
+
+    // Kiểm tra SĐT
+    const rawPhone = document.getElementById('phone').value;
+    const digitsOnly = rawPhone.replace(/\D/g, '');
+    if (digitsOnly.length < 9 || digitsOnly.length > 11) {
+      document.getElementById('phoneError').style.display = 'block';
+      return;
+    }
+    document.getElementById('phoneError').style.display = 'none';
+
+    // Kiểm tra Email kỹ tránh mất thông tin xác nhận
+    const emailVal = document.getElementById('email').value.trim();
+    const emailErrMsg = validateEmailClient(emailVal);
+    const emailErrorEl = document.getElementById('emailError');
+    if (emailErrMsg) {
+      emailErrorEl.innerText = emailErrMsg;
+      emailErrorEl.style.display = 'block';
+      return;
+    }
+    emailErrorEl.style.display = 'none';
+
+    // Kiểm tra mã giảm giá
+    const promoInput = document.getElementById('promo').value.trim().toUpperCase();
+    if (promoInput !== "" && promoInput !== "V30") {
+      document.getElementById('promoError').style.display = 'block';
+      return;
+    }
+    document.getElementById('promoError').style.display = 'none';
+
+    if (!WEB_APP_URL || WEB_APP_URL.includes("THAY_LINK_WEB_APP")) {
+      alert("Chưa cấu hình đường dẫn WEB_APP_URL của Google Apps Script trong file index.html!");
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.innerText = "ĐANG TẠO MÃ QR HỌC PHÍ...";
+    btn.disabled = true;
+
+    const payload = {
+      name: document.getElementById('name').value.trim(),
+      phone: rawPhone.trim(),
+      email: emailVal,
+      promo: promoInput,
+      partnerCode: CURRENT_PARTNER,
+      courses: ["NCSP"]
+    };
+
+    fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) })
+      .then(res => res.text())
+      .then(text => {
+        try {
+          const res = JSON.parse(text);
+          if (res.success) {
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('qrSection').style.display = 'block';
+            document.getElementById('qrImage').src = res.qrUrl;
+            document.getElementById('qrAmount').innerText = new Intl.NumberFormat('vi-VN').format(res.amount) + ' VNĐ';
+            document.getElementById('qrContent').innerText = res.content;
+            document.getElementById('confirmEmailText').innerText = res.email || emailVal;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            alert("⚠️ Không thể đăng ký: " + res.message);
+            btn.innerText = "ĐĂNG KÝ & LẤY MÃ QR HỌC PHÍ";
+            btn.disabled = false;
+          }
+        } catch (e) {
+          alert("Lỗi phản hồi từ máy chủ Google Script. Vui lòng kiểm tra quyền Deploy (Anyone / Bất kỳ ai)!");
+          btn.innerText = "ĐĂNG KÝ & LẤY MÃ QR HỌC PHÍ";
+          btn.disabled = false;
+        }
+      })
+      .catch(() => {
+        alert("Kết nối mạng không ổn định, vui lòng kiểm tra lại 4G/Wifi và bấm lại!");
+        btn.innerText = "ĐĂNG KÝ & LẤY MÃ QR HỌC PHÍ";
+        btn.disabled = false;
+      });
+  }
+</script>
+</body>
+</html>
